@@ -1,0 +1,5 @@
+__pycache__/
+*.vvp
+node_modules/
+*.pptx
+slide-*.jpg
