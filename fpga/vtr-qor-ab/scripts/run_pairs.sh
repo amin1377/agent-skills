@@ -8,8 +8,8 @@
 # Side logs:   DONE_CSV.log gets timestamped START/EXIT lines for babysitting.
 # Resumable:   rerun the same command after a crash; finished pairs are skipped.
 set -u
+[ "${1:-}" = "-h" ] && { sed -n '2,9p' "$0"; exit 0; }
 PAIRS=${1:?pairs tsv}; DONE=${2:?done csv}; SLOTS=${3:-1}
-[ "$1" = "-h" ] && { sed -n '2,10p' "$0"; exit 0; }
 LOG="$DONE.log"
 [ -f "$DONE" ] || echo "name,rc_a,rc_b,wall_a,wall_b,rss_a_kb,rss_b_kb,finished_at" > "$DONE"
 
